@@ -420,7 +420,7 @@ async def get_sub_count(message: types.Message, state: FSMContext):
         "INSERT INTO orders (owner_id, order_type, target, chat_id, total_count, is_vip) VALUES (?, 'sub', ?, ?, ?, ?)",
         (message.from_user.id, channel, channel, count, is_vip),
      )
-     conn.commit()
+    conn.commit()
      await state.clear()
      await message.answer(
         f"✅ <b>Obunachi buyurtmasi qabul qilindi!</b>\n\n"
