@@ -421,8 +421,8 @@ async def get_sub_count(message: types.Message, state: FSMContext):
         (message.from_user.id, channel, channel, count, is_vip),
      )
     conn.commit()
-     await state.clear()
-     await message.answer(
+    await state.clear()
+    await message.answer(
         f"✅ <b>Obunachi buyurtmasi qabul qilindi!</b>\n\n"
         f"📢 Kanal: {channel}\n"
         f"👥 Soni: <b>{count} ta</b>\n"
