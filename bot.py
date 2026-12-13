@@ -416,7 +416,7 @@ async def get_sub_count(message: types.Message, state: FSMContext):
     is_vip = u[6]
 
     cur.execute("UPDATE users SET balance = balance - ? WHERE user_id = ?", (cost, message.from_user.id))
-[13.12.2026 21:18] Zoyerov Arslonbek: cur.execute(
+     cur.execute(
         "INSERT INTO orders (owner_id, order_type, target, chat_id, total_count, is_vip) VALUES (?, 'sub', ?, ?, ?, ?)",
         (message.from_user.id, channel, channel, count, is_vip),
     )
@@ -511,7 +511,7 @@ async def anti_leave_check(message: types.Message):
         )
     else:
         await message.answer("✅ Ajoyib! Siz barcha kanallarda obuna bo‘lib turibsiz, jarima yo‘q.")
-[13.12.2026 21:18] Zoyerov Arslonbek: # ================= TOP REYTING =================
+ # ================= TOP REYTING =================
 @dp.message(F.text == "📊 Top foydalanuvchilar")
 async def top_users(message: types.Message):
     cur.execute("SELECT full_name, balance, referrals FROM users ORDER BY balance DESC LIMIT 10")
