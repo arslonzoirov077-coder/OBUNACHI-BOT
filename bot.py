@@ -416,7 +416,7 @@ async def get_sub_count(message: types.Message, state: FSMContext):
     is_vip = u[6]
 
     cur.execute("UPDATE users SET balance = balance - ? WHERE user_id = ?", (cost, message.from_user.id))
-     cur.execute(
+cur.execute(
         "INSERT INTO orders (owner_id, order_type, target, chat_id, total_count, is_vip) VALUES (?, 'sub', ?, ?, ?, ?)",
         (message.from_user.id, channel, channel, count, is_vip),
     )
