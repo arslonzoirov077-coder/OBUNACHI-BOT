@@ -1,4 +1,4 @@
-[13.12.2026 21:18] Zoyerov Arslonbek: import asyncio
+ import asyncio
 import logging
 import os
 import sqlite3
