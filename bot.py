@@ -421,8 +421,8 @@ cur.execute(
         (message.from_user.id, channel, channel, count, is_vip),
     )
 conn.commit()
-    await state.clear()
-    await message.answer(
+await state.clear()
+await message.answer(
         f"✅ <b>Obunachi buyurtmasi qabul qilindi!</b>\n\n"
         f"📢 Kanal: {channel}\n"
         f"👥 Soni: <b>{count} ta</b>\n"
@@ -433,8 +433,8 @@ conn.commit()
 
 @dp.callback_query(F.data == "order_react")
 async def start_react_order(call: types.CallbackQuery, state: FSMContext):
-    await state.set_state(OrderState.waiting_react_link)
-    await call.message.answer(
+await state.set_state(OrderState.waiting_react_link)
+ await call.message.answer(
         "👍 <b>Ommaviy kanaldagi post havolasini yuboring</b>\n"
         "(Masalan: <code>https://t.me/kanalim/125</code>)\n\n"
         "<i>Botni kanalga admin qilib qo‘ysangiz, tekshiruv aniq ishlaydi.</i>",
