@@ -229,7 +229,7 @@ async def earn_sub(message: types.Message):
         ORDER BY is_vip DESC, id ASC LIMIT 1
     """, (user_id, user_id))
     task = cur.fetchone()
-[13.12.2026 21:18] Zoyerov Arslonbek: if not task:
+    if not task:
         await message.answer("📭 Hozircha yangi obuna vazifalari tugadi. Birozdan so‘ng qayta tekshiring!")
         return
 
@@ -323,7 +323,7 @@ async def verify_react(call: types.CallbackQuery):
     if cur.fetchone():
         await call.answer("Bu vazifa bajarilgan!", show_alert=True)
         return
-[13.12.2026 21:18] Zoyerov Arslonbek: cur.execute("SELECT chat_id, total_count, done_count, status FROM orders WHERE id = ?", (order_id,))
+        cur.execute("SELECT chat_id, total_count, done_count, status FROM orders WHERE id = ?", (order_id,))
     order = cur.fetchone()
     if not order or order[3] != "active":
         await call.answer("Vazifa tugagan.", show_alert=True)
