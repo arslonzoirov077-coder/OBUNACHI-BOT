@@ -433,8 +433,8 @@ await message.answer(
 
 @dp.callback_query(F.data == "order_react")
 async def start_react_order(call: types.CallbackQuery, state: FSMContext):
-await state.set_state(OrderState.waiting_react_link)
- await call.message.answer(
+    await state.set_state(OrderState.waiting_react_link)
+    await call.message.answer(
         "👍 <b>Ommaviy kanaldagi post havolasini yuboring</b>\n"
         "(Masalan: <code>https://t.me/kanalim/125</code>)\n\n"
         "<i>Botni kanalga admin qilib qo‘ysangiz, tekshiruv aniq ishlaydi.</i>",
