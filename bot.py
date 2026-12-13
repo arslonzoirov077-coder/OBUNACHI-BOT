@@ -130,7 +130,7 @@ async def check_subscription(user_id: int, chat_id: str) -> bool:
         return member.status in ["member", "administrator", "creator"]
     except Exception:
         return False
-[13.12.2026 21:18] Zoyerov Arslonbek: # ================= /START =================
+ # ================= /START =================
 @dp.message(CommandStart())
 async def cmd_start(message: types.Message, state: FSMContext):
     await state.clear()
