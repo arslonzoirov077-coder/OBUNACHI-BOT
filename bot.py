@@ -17,7 +17,7 @@ from aiogram.types import (
 
 # ================= SOZLAMALAR =================
 BOT_TOKEN = os.getenv("BOT_TOKEN", "")
-ADMIN_ID = int(os.getenv("ADMIN_ID", "0"))
+ADMIN_ID = int(os.getenv("8862362498", "0"))
 
 SUB_REWARD = 5          # Obuna bo'lgani uchun ball
 SUB_PRICE = 7           # 1 ta obunachi buyurtma narxi
