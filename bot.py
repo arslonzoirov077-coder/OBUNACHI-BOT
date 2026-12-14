@@ -554,7 +554,7 @@ class AdminState(StatesGroup):
 
 @dp.message(F.text == "🛠 Admin panel")
 async def admin_panel(message: types.Message):
-    if message.from_user.id != ADMIN_ID:8862362498
+    if message.from_user.id != ADMIN_ID:
         return
     cur.execute("SELECT COUNT(*) FROM users")
     u_count = cur.fetchone()[0]
