@@ -544,12 +544,6 @@ async def vip_section(message: types.Message):
         f"📩 VIP yoki ball olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
         parse_mode="HTML",
     )
-        "⚡ <b>VIP Status va Ball sotib olish</b>\n\n"
-        "• <b>VIP status afzalligi:</b> Sizning buyurtmalaringiz ro‘yxatda eng birinchi o‘rinda chiqadi va tezroq to‘ladi!\n"
-        "• Ball yig‘ishni kutmasdan tezkor ball sotib olishingiz mumkin.\n\n"
-        f"📩 Ball yoki VIP olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
-        parse_mode="HTML",
-    )
 
 
 # ================= ADMIN PANEL =================
