@@ -539,12 +539,11 @@ async def vip_section(message: types.Message):
         "• 🚀 Buyurtmalaringiz ro‘yxatda ustuvor bajariladi\n\n"
         "💰 <b>VIP tariflar:</b>\n"
         "• 1 oylik VIP — <b>25 000 so‘m</b>\n"
-        "• 3 oylik VIP — <b>60 000 so‘m</b>\n"
-        "• Umrbod VIP — <b>120 000 so‘m</b>\n\n"
+        "• 3 oylik VIP — <b>50 000 so‘m</b>\n"
+        "• 1 yillik VIP — <b>120 000 so‘m</b>\n\n"
         f"📩 VIP yoki ball olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
         parse_mode="HTML",
     )
-
 
 # ================= ADMIN PANEL =================
 @dp.message(F.text == "🛠️ Admin panel")
