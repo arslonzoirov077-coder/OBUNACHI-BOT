@@ -567,19 +567,12 @@ async def admin_panel(message: types.Message):
         reply_markup=kb, )
 
 
-@dp.callback_query(F.data == "adm_add_ball")
-async def adm_ask_id(call: types.CallbackQuery, state: FSMContext):
-    if call.from_user.id != ADMIN_ID:
-        return
     await call.message.answer("🆔 Ball bermoqchi bo‘lgan foydalanuvchi ID raqamini kiriting:")
     await state.set_state(AdminState.waiting_user_id_add)
     await call.answer()
 
 
-@dp.message(AdminState.waiting_user_id_add)
-async def adm_get_id(message: types.Message, state: FSMContext):
-    if message.from_user.id != ADMIN_ID:
-        return
+
     if not message.text.isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
@@ -588,10 +581,7 @@ async def adm_get_id(message: types.Message, state: FSMContext):
     await message.answer("💰 Necha ball qo‘shmoqchisiz? (Masalan: 100):")
 
 
-@dp.message(AdminState.waiting_amount_add)
-async def adm_get_amount(message: types.Message, state: FSMContext):
-    if message.from_user.id != ADMIN_ID:
-        return
+
     if not message.text.lstrip("-").isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
@@ -604,19 +594,13 @@ async def adm_get_amount(message: types.Message, state: FSMContext):
     await message.answer(f"💰 Foydalanuvchi ({uid}) balansiga {amount} ball o'zgartirish kiritildi!", parse_mode="Markdown")
 
 
-@dp.callback_query(F.data == "adm_give_vip")
-async def adm_vip_ask_id(call: types.CallbackQuery, state: FSMContext):
-    if call.from_user.id != ADMIN_ID:
-        return
+
     await call.message.answer("⚡ VIP bermoqchi bo‘lgan foydalanuvchi ID raqamini kiriting:")
     await state.set_state(AdminState.waiting_vip_user_id)
     await call.answer()
 
 
-@dp.message(AdminState.waiting_vip_user_id)
-async def adm_vip_activate(message: types.Message, state: FSMContext):
-    if message.from_user.id != ADMIN_ID:
-        return
+
     if not message.text.isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
