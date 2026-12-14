@@ -527,10 +527,7 @@ async def top_users(message: types.Message):
 
 
 # ================= VIP / BALL SOTIB OLISH =================
-@dp.message(F.text == "⚡ VIP / Ball olish")
-async def vip_section(message: types.Message):
-    await message.answer(
-        @dp.message(F.text == "⚡ VIP / Ball olish")
+ @dp.message(F.text == "⚡ VIP / Ball olish")
 async def vip_section(message: types.Message):
     await message.answer(
         "⚡ <b>VIP Status va Ball sotib olish</b>\n\n"
