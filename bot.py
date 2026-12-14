@@ -546,34 +546,49 @@ async def vip_section(message: types.Message):
     )
 
 # ================= ADMIN PANEL =================
-@dp.message(F.text == "🛠️ Admin panel")
+class AdminState(StatesGroup):
+    waiting_user_id_add = State()
+    waiting_amount_add = State()
+    waiting_vip_user_id = State()
+
+
+@dp.message(F.text == "🛠 Admin panel")
 async def admin_panel(message: types.Message):
-    if message.from_user.id != ADMIN_ID: return
+    if message.from_user.id != ADMIN_ID:
+        return
     cur.execute("SELECT COUNT(*) FROM users")
     u_count = cur.fetchone()[0]
     cur.execute("SELECT COUNT(*) FROM orders WHERE status = 'active'")
     o_count = cur.fetchone()[0]
 
-  kb = InlineKeyboardMarkup(inline_keyboard=[
-            [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
-            [InlineKeyboardButton(text="⚡ VIP berish (+120 ball)", callback_data="adm_give_vip")],
-        ])
+    kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
+        [InlineKeyboardButton(text="⚡ VIP berish (+120 ball)", callback_data="adm_give_vip")],
+    ])
     await message.answer(
-        f"🛠️ <b>Admin Panel</b>\n\n"
+        f"🛠 <b>Admin Panel</b>\n\n"
         f"👥 Jami foydalanuvchilar: <b>{u_count} ta</b>\n"
         f"📦 Faol buyurtmalar: <b>{o_count} ta</b>",
         parse_mode="HTML",
         reply_markup=kb,
     )
 
+
+@dp.callback_query(F.data == "adm_add_ball")
+async def adm_ask_id(call: types.CallbackQuery, state: FSMContext):
+    if call.from_user.id != ADMIN_ID:
+        return
+    await call.message.answer("🆔 Ball bermoqchi bo‘lgan foydalanuvchi ID raqamini kiriting:")
     await state.set_state(AdminState.waiting_user_id_add)
-    await call.message.answer("🆔 Ball beriladigan foydalanuvchining Telegram ID raqamini yuboring:")
+    await call.answer()
 
 
 @dp.message(AdminState.waiting_user_id_add)
 async def adm_get_id(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
     if not message.text.isdigit():
-        await message.answer("❌ Faqat raqam kiriting.")
+        await message.answer("❌ Raqam kiriting.")
         return
     await state.update_data(target_uid=int(message.text))
     await state.set_state(AdminState.waiting_amount_add)
@@ -582,6 +597,8 @@ async def adm_get_id(message: types.Message, state: FSMContext):
 
 @dp.message(AdminState.waiting_amount_add)
 async def adm_get_amount(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
     if not message.text.lstrip("-").isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
@@ -591,8 +608,44 @@ async def adm_get_amount(message: types.Message, state: FSMContext):
     cur.execute("UPDATE users SET balance = balance + ? WHERE user_id = ?", (amount, uid))
     conn.commit()
     await state.clear()
-    await message.answer(f"✅ Foydalanuvchi ({uid}) balansiga {amount} ball o‘zgartirish kiritildi!", parse_mode="Markdown")
+    await message.answer(f"💰 Foydalanuvchi ({uid}) balansiga {amount} ball o'zgartirish kiritildi!", parse_mode="Markdown")
 
+
+@dp.callback_query(F.data == "adm_give_vip")
+async def adm_vip_ask_id(call: types.CallbackQuery, state: FSMContext):
+    if call.from_user.id != ADMIN_ID:
+        return
+    await call.message.answer("⚡ VIP bermoqchi bo‘lgan foydalanuvchi ID raqamini kiriting:")
+    await state.set_state(AdminState.waiting_vip_user_id)
+    await call.answer()
+
+
+@dp.message(AdminState.waiting_vip_user_id)
+async def adm_vip_activate(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
+    if not message.text.isdigit():
+        await message.answer("❌ Raqam kiriting.")
+        return
+    uid = int(message.text)
+    cur.execute("SELECT user_id FROM users WHERE user_id = ?", (uid,))
+    if not cur.fetchone():
+        await message.answer("❌ Bunday ID bazada topilmadi!")
+        await state.clear()
+        return
+    cur.execute("UPDATE users SET is_vip = 1, balance = balance + 120 WHERE user_id = ?", (uid,))
+    conn.commit()
+    await state.clear()
+    await message.answer(f"⚡ Foydalanuvchi ({uid}) ga <b>VIP status</b> yoqildi va <b>+120 ball</b> berildi!", parse_mode="HTML")
+    try:
+        await bot.send_message(
+            uid,
+            "⚡ <b>Tabriklaymiz! Sizga VIP status faollashtirildi!</b>\n"
+            "🎁 Hisobingizga <b>+120 ball</b> bonus qo‘shildi!",
+            parse_mode="HTML",
+        )
+    except Exception:
+        pass
 
 # ================= RENDER UCHUN WEB SERVER + BOT START =================
 async def health_check(request):
