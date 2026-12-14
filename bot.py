@@ -546,6 +546,12 @@ async def vip_section(message: types.Message):
     )
 
 # ================= ADMIN PANEL =================
+class AdminState(StatesGroup):
+    waiting_user_id_add = State()
+    waiting_amount_add = State()
+    waiting_vip_user_id = State()
+
+
 @dp.message(F.text == "🛠 Admin panel")
 async def admin_panel(message: types.Message):
     if message.from_user.id != ADMIN_ID:
@@ -554,7 +560,6 @@ async def admin_panel(message: types.Message):
     u_count = cur.fetchone()[0]
     cur.execute("SELECT COUNT(*) FROM orders WHERE status = 'active'")
     o_count = cur.fetchone()[0]
-
     kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
         [InlineKeyboardButton(text="⚡ VIP berish (+120 ball)", callback_data="adm_give_vip")],
@@ -564,15 +569,23 @@ async def admin_panel(message: types.Message):
         f"👥 Jami foydalanuvchilar: <b>{u_count} ta</b>\n"
         f"📦 Faol buyurtmalar: <b>{o_count} ta</b>",
         parse_mode="HTML",
-        reply_markup=kb, )
+        reply_markup=kb,
+    )
 
 
+@dp.callback_query(F.data == "adm_add_ball")
+async def adm_ask_id(call: types.CallbackQuery, state: FSMContext):
+    if call.from_user.id != ADMIN_ID:
+        return
     await call.message.answer("🆔 Ball bermoqchi bo‘lgan foydalanuvchi ID raqamini kiriting:")
     await state.set_state(AdminState.waiting_user_id_add)
     await call.answer()
 
 
-
+@dp.message(AdminState.waiting_user_id_add)
+async def adm_get_id(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
     if not message.text.isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
@@ -581,7 +594,10 @@ async def admin_panel(message: types.Message):
     await message.answer("💰 Necha ball qo‘shmoqchisiz? (Masalan: 100):")
 
 
-
+@dp.message(AdminState.waiting_amount_add)
+async def adm_get_amount(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
     if not message.text.lstrip("-").isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
@@ -591,16 +607,22 @@ async def admin_panel(message: types.Message):
     cur.execute("UPDATE users SET balance = balance + ? WHERE user_id = ?", (amount, uid))
     conn.commit()
     await state.clear()
-    await message.answer(f"💰 Foydalanuvchi ({uid}) balansiga {amount} ball o'zgartirish kiritildi!", parse_mode="Markdown")
+    await message.answer(f"💰 Foydalanuvchi ({uid}) balansiga {amount} ball o'zgartirish kiritildi!")
 
 
-
+@dp.callback_query(F.data == "adm_give_vip")
+async def adm_vip_ask_id(call: types.CallbackQuery, state: FSMContext):
+    if call.from_user.id != ADMIN_ID:
+        return
     await call.message.answer("⚡ VIP bermoqchi bo‘lgan foydalanuvchi ID raqamini kiriting:")
     await state.set_state(AdminState.waiting_vip_user_id)
     await call.answer()
 
 
-
+@dp.message(AdminState.waiting_vip_user_id)
+async def adm_vip_activate(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
     if not message.text.isdigit():
         await message.answer("❌ Raqam kiriting.")
         return
