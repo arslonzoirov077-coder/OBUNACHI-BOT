@@ -546,12 +546,6 @@ async def vip_section(message: types.Message):
     )
 
 # ================= ADMIN PANEL =================
-class AdminState(StatesGroup):
-    waiting_user_id_add = State()
-    waiting_amount_add = State()
-    waiting_vip_user_id = State()
-
-
 @dp.message(F.text == "🛠 Admin panel")
 async def admin_panel(message: types.Message):
     if message.from_user.id != ADMIN_ID:
