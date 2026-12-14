@@ -530,6 +530,23 @@ async def top_users(message: types.Message):
 @dp.message(F.text == "⚡ VIP / Ball olish")
 async def vip_section(message: types.Message):
     await message.answer(
+        @dp.message(F.text == "⚡ VIP / Ball olish")
+async def vip_section(message: types.Message):
+    await message.answer(
+        "⚡ <b>VIP Status va Ball sotib olish</b>\n\n"
+        "💎 <b>VIP imkoniyatlari:</b>\n"
+        "• 🎁 VIP ulanganda darhol <b>+120 ball</b> beriladi\n"
+        "• 📉 Buyurtmalarda ball tejaladi (1 ta obunachi = <b>5 ball</b>)\n"
+        "• 🧧 Kunlik bonus <b>25 ball</b> gacha oshiriladi\n"
+        "• 🛡 Kanaldan chiqqanda jarima faqat <b>5 ball</b> yechiladi\n"
+        "• 🚀 Buyurtmalaringiz ro‘yxatda ustuvor bajariladi\n\n"
+        "💰 <b>VIP tariflar:</b>\n"
+        "• 1 oylik VIP — <b>25 000 so‘m</b>\n"
+        "• 3 oylik VIP — <b>60 000 so‘m</b>\n"
+        "• Umrbod VIP — <b>120 000 so‘m</b>\n\n"
+        f"📩 VIP yoki ball olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
+        parse_mode="HTML",
+    )
         "⚡ <b>VIP Status va Ball sotib olish</b>\n\n"
         "• <b>VIP status afzalligi:</b> Sizning buyurtmalaringiz ro‘yxatda eng birinchi o‘rinda chiqadi va tezroq to‘ladi!\n"
         "• Ball yig‘ishni kutmasdan tezkor ball sotib olishingiz mumkin.\n\n"
