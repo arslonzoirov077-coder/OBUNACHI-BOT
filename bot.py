@@ -570,8 +570,7 @@ async def admin_panel(message: types.Message):
         f"👥 Jami foydalanuvchilar: <b>{u_count} ta</b>\n"
         f"📦 Faol buyurtmalar: <b>{o_count} ta</b>",
         parse_mode="HTML",
-        reply_markup=kb,
-    )
+        reply_markup=kb, )
 
 
 @dp.callback_query(F.data == "adm_add_ball")
