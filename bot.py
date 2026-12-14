@@ -526,7 +526,7 @@ async def top_users(message: types.Message):
     await message.answer(text, parse_mode="HTML")
 
 
-# ================= VIP / BALL SOTIB OLISH =================
+ # ================= VIP / BALL SOTIB OLISH =================
 @dp.message(F.text == "⚡ VIP / Ball olish")
 async def vip_section(message: types.Message):
     await message.answer(
