@@ -548,16 +548,16 @@ async def vip_section(message: types.Message):
 # ================= ADMIN PANEL =================
 @dp.message(F.text == "🛠️ Admin panel")
 async def admin_panel(message: types.Message):
-    if message.from_user.id != ADMIN_ID:8862362498
-    return
+    if message.from_user.id != ADMIN_ID: return
     cur.execute("SELECT COUNT(*) FROM users")
     u_count = cur.fetchone()[0]
     cur.execute("SELECT COUNT(*) FROM orders WHERE status = 'active'")
     o_count = cur.fetchone()[0]
 
-    kb = InlineKeyboardMarkup(inline_keyboard=[
-        [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
-    ])
+  kb = InlineKeyboardMarkup(inline_keyboard=[
+            [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
+            [InlineKeyboardButton(text="⚡ VIP berish (+120 ball)", callback_data="adm_give_vip")],
+        ])
     await message.answer(
         f"🛠️ <b>Admin Panel</b>\n\n"
         f"👥 Jami foydalanuvchilar: <b>{u_count} ta</b>\n"
@@ -566,11 +566,6 @@ async def admin_panel(message: types.Message):
         reply_markup=kb,
     )
 
-
-@dp.callback_query(F.data == "adm_add_ball")
-async def adm_ask_id(call: types.CallbackQuery, state: FSMContext):
-    if call.from_user.id != ADMIN_ID:
-        return
     await state.set_state(AdminState.waiting_user_id_add)
     await call.message.answer("🆔 Ball beriladigan foydalanuvchining Telegram ID raqamini yuboring:")
 
