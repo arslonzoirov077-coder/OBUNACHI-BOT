@@ -537,7 +537,7 @@ async def vip_section(message: types.Message):
 # ================= ADMIN PANEL =================
 @dp.message(F.text == "🛠️ Admin panel")
 async def admin_panel(message: types.Message):
-    if message.from_user.id != ADMIN_ID:
+    if message.from_user.id != ADMIN_ID:8862362498
         return
     cur.execute("SELECT COUNT(*) FROM users")
     u_count = cur.fetchone()[0]
