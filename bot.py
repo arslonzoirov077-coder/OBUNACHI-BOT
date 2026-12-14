@@ -183,19 +183,23 @@ async def cabinet(message: types.Message):
     )
 
 
-# ================= KUNLIK BONUS =================
-@dp.message(F.text == "🎁 Kunlik bonus")
+# ================= KUNLIK BONUS =================@dp.message(F.text == "🎁 Kunlik bonus")
 async def daily_bonus(message: types.Message):
-    u = get_user(message.from_user.id)
+    user_id = message.from_user.id
+    u = get_user(user_id)
     now = int(time.time())
     last_bonus = u[5]
     if now - last_bonus >= 86400:
+        bonus_amount = VIP_DAILY_BONUS if is_vip_user(user_id) else DAILY_BONUS
         cur.execute(
             "UPDATE users SET balance = balance + ?, last_bonus = ? WHERE user_id = ?",
-            (DAILY_BONUS, now, message.from_user.id),
+            (bonus_amount, now, user_id),
         )
         conn.commit()
-        await message.answer(f"🎁 Tabriklaymiz! Sizga <b>+{DAILY_BONUS} ball</b> kunlik bonus berildi!", parse_mode="HTML")
+        await message.answer(
+            f"🎁 Tabriklaymiz! Sizga <b>+{bonus_amount} ball</b> kunlik bonus berildi!",
+            parse_mode="HTML",
+        )
     else:
         qolgan = 86400 - (now - last_bonus)
         soat = qolgan // 3600
