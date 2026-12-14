@@ -542,7 +542,7 @@ async def vip_section(message: types.Message):
 @dp.message(F.text == "🛠️ Admin panel")
 async def admin_panel(message: types.Message):
     if message.from_user.id != ADMIN_ID:8862362498
-        return
+    return
     cur.execute("SELECT COUNT(*) FROM users")
     u_count = cur.fetchone()[0]
     cur.execute("SELECT COUNT(*) FROM orders WHERE status = 'active'")
