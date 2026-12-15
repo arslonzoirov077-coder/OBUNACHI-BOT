@@ -242,7 +242,7 @@ async def order_start(message: types.Message, state: FSMContext):
         "⚠️ <b>Muhim:</b> Oldin botni o'sha kanalga Admin qilib qo'ying!",
         parse_mode="HTML",
     )
- @dp.message(OrderState.waiting_channel)
+@dp.message(OrderState.waiting_channel)
 async def order_get_channel(message: types.Message, state: FSMContext):
     channel = message.text.strip()
     if not channel.startswith("@"):
