@@ -1,4 +1,4 @@
-[15.12.2026 20:58] Zoyerov Arslonbek: import asyncio
+import asyncio
 import logging
 import os
 import sqlite3
@@ -144,7 +144,7 @@ def main_menu(user_id: int) -> ReplyKeyboardMarkup:
     if user_id == ADMIN_ID:
         rows.append([KeyboardButton(text="🛠 Admin panel")])
     return ReplyKeyboardMarkup(keyboard=rows, resize_keyboard=True)
-[15.12.2026 20:58] Zoyerov Arslonbek: # ================= ASOSIY MENYU & KABINET =================
+ # ================= ASOSIY MENYU & KABINET =================
 @dp.message(CommandStart())
 async def cmd_start(message: types.Message, state: FSMContext):
     await state.clear()
@@ -242,7 +242,7 @@ async def order_start(message: types.Message, state: FSMContext):
         "⚠️ <b>Muhim:</b> Oldin botni o'sha kanalga Admin qilib qo'ying!",
         parse_mode="HTML",
     )
-[15.12.2026 20:58] Zoyerov Arslonbek: @dp.message(OrderState.waiting_channel)
+ @dp.message(OrderState.waiting_channel)
 async def order_get_channel(message: types.Message, state: FSMContext):
     channel = message.text.strip()
     if not channel.startswith("@"):
@@ -460,7 +460,7 @@ async def adm_vip_activate(message: types.Message, state: FSMContext):
         await message.answer("❌ Bunday ID bazada topilmadi!")
         await state.clear()
         return
-[15.12.2026 20:58] Zoyerov Arslonbek: cur.execute(
+    cur.execute(
         "UPDATE users SET is_vip = 1, balance = balance + ? WHERE user_id = ?",
         (VIP_JOIN_BONUS, uid),
     )
