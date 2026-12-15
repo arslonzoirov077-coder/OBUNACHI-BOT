@@ -20,7 +20,7 @@ from aiogram.types import (
 logging.basicConfig(level=logging.INFO)
 
 # ================= SOZLAMALAR =================
-BOT_TOKEN = "8919147119:AAFdzmal1ltrPoCnwBWMrw8xkZ8upvvPDQg"
+BOT_TOKEN = "9129024443:AAGwVM29oEcP8Tp7vFpodcxQjYiKJdJrkm8"
 ADMIN_ID = 8862362498
 PORT = int(os.getenv("PORT", 10000))
 
