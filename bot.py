@@ -350,7 +350,7 @@ async def top_users(message: types.Message):
         safe_name = name or "Foydalanuvchi"
         text += f"{idx}. <b>{safe_name}</b> — <b>{bal} ball</b>\n"
     await message.answer(text, parse_mode="HTML")
-[15.12.2026 20:58] Zoyerov Arslonbek: @dp.message(F.text == "🛡 Obunani tekshirish")
+@dp.message(F.text == "🛡 Obunani tekshirish")
 async def check_sub(message: types.Message):
     await message.answer("🛡 Sizda tekshiriladigan faol obunalar yo'q — hammasi joyida!")
 
