@@ -21,7 +21,7 @@ logging.basicConfig(level=logging.INFO)
 
 # ================= SOZLAMALAR =================
 BOT_TOKEN = "9129024443:AAGwVM29oEcP8Tp7vFpodcxQjYiKJdJrkm8"
-ADMIN_ID = 8862362498
+ADMIN_ID = 8482836756
 PORT = int(os.getenv("PORT", 10000))
 
 # Qoidalar
