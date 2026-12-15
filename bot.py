@@ -111,6 +111,11 @@ class OrderState(StatesGroup):
     waiting_channel = State()
     waiting_count = State()
 
+class OrderState(StatesGroup):
+    waiting_channel = State()
+    waiting_count = State()
+    waiting_reaction_link = State()
+    waiting_reaction_count = State()
 
 class AdminState(StatesGroup):
     waiting_user_id_add = State()
@@ -304,7 +309,88 @@ async def order_get_count(message: types.Message, state: FSMContext):
         f"💰 Sarflangan ball: <b>{total_cost} ball</b> ({price} ball/ta)",
         parse_mode="HTML",
     )
+REACTION_PRICE_NORMAL = 4
+REACTION_PRICE_VIP = 2
 
+
+@dp.message(F.text == "👍 Reaksiya buyurtma")
+async def reaction_order_start(message: types.Message, state: FSMContext):
+    get_user(message.from_user.id, message.from_user.full_name)
+    await state.set_state(OrderState.waiting_reaction_link)
+    await message.answer(
+        "👍 Reaksiya qo‘yiladigan post havolasini yuboring (masalan: <code>https://t.me/kanalim/12</code>):",
+        parse_mode="HTML",
+    )
+
+
+@dp.message(OrderState.waiting_reaction_link)
+async def reaction_order_get_link(message: types.Message, state: FSMContext):
+    link = message.text.strip()
+    if not (link.startswith("https://t.me/") or link.startswith("http://t.me/")):
+        await message.answer(
+            "❌ To‘g‘ri Telegram post havolasini yuboring (<code>https://t.me/...</code>):",
+            parse_mode="HTML",
+        )
+        return
+
+    vip = is_user_vip(message.from_user.id)
+    price = REACTION_PRICE_VIP if vip else REACTION_PRICE_NORMAL
+    await state.update_data(post_link=link, price=price)
+    await state.set_state(OrderState.waiting_reaction_count)
+    await message.answer(
+        f"🔢 Nechta reaksiya kerak? (Minimum 5 ta, 1 ta = <b>{price} ball</b>):",
+        parse_mode="HTML",
+    )
+
+
+@dp.message(OrderState.waiting_reaction_count)
+async def reaction_order_get_count(message: types.Message, state: FSMContext):
+    if not message.text.isdigit():
+        await message.answer("❌ Iltimos, faqat raqam kiriting (masalan: 10):")
+        return
+
+    count = int(message.text)
+    if count < 5:
+        await message.answer("❌ Kamida <b>5 ta</b> reaksiya buyurtma berish mumkin:", parse_mode="HTML")
+        return
+
+    data = await state.get_data()
+    post_link = data["post_link"]
+    price = data["price"]
+    total_cost = count * price
+
+    user = get_user(message.from_user.id, message.from_user.full_name)
+    balance = user[2]
+
+    if balance < total_cost:
+        await message.answer(
+            f"❌ Balans yetarli emas! Kerak: <b>{total_cost} ball</b>, sizda: <b>{balance} ball</b>.",
+            parse_mode="HTML",
+        )
+        await state.clear()
+        return
+
+    cur.execute(
+        "UPDATE users SET balance = balance - ?, orders_count = orders_count + 1 WHERE user_id = ?",
+        (total_cost, message.from_user.id),
+    )
+    cur.execute(
+        """
+        INSERT INTO orders (user_id, channel, post_link, needed, price_per_sub, task_type, status)
+        VALUES (?, ?, ?, ?, ?, 'reaction', 'active')
+        """,
+        (message.from_user.id, post_link, post_link, count, price),
+    )
+    conn.commit()
+    await state.clear()
+
+    await message.answer(
+        f"✅ <b>Reaksiya buyurtmasi qabul qilindi!</b>\n\n"
+        f"🔗 Post: {post_link}\n"
+        f"👍 Reaksiyalar: <b>{count} ta</b>\n"
+        f"💰 Sarflangan ball: <b>{total_cost} ball</b> ({price} ball/ta)",
+        parse_mode="HTML",
+    )
 
 # ================= BOSHQA BO'LIMLAR =================
 @dp.message(F.text == "📢 Ball yig'ish (Obuna)")
