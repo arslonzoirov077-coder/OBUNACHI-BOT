@@ -35,7 +35,14 @@ PENALTY_NORMAL = 7
 PENALTY_VIP = 5
 
 VIP_JOIN_BONUS = 120
-
+RULES_TEXT = (
+    "📖 <b>OBUNACHI BOT — Qoidalar va ishlash tartibi</b>\n\n"
+    f"🎁 <b>Kunlik bonus:</b> Oddiy — {DAILY_BONUS_NORMAL} ball, VIP — {DAILY_BONUS_VIP} ball[span_2](start_span)[span_2](end_span).\n"
+    f"📌 <b>Buyurtma narxi:</b> Oddiy — {ORDER_PRICE_NORMAL} ball, VIP — {ORDER_PRICE_VIP} ball[span_3](start_span)[span_3](end_span).\n"
+    f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy — -{PENALTY_NORMAL} ball, VIP — -{PENALTY_VIP} ball[span_4](start_span)[span_4](end_span).\n"
+    f"💎 <b>VIP qo‘shilish bonusi:</b> {VIP_JOIN_BONUS} ball[span_5](start_span)[span_5](end_span).\n"
+    "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
+)
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
 
