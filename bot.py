@@ -231,7 +231,6 @@ async def vip_info(message: types.Message):
         "💰 <b>VIP tariflar:</b>\n"
         "• 1 oylik VIP — <b>15 000 so'm</b>\n"
         "• 3 oylik VIP — <b>50 000 so'm</b>\n"
-        "• Umrbod VIP — <b>100 000 so'm</b>\n\n"
         f"📩 VIP yoki ball olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
         parse_mode="HTML",
     )
@@ -309,24 +308,7 @@ async def order_get_count(message: types.Message, state: FSMContext):
         f"💰 Sarflangan ball: <b>{total_cost} ball</b> ({price} ball/ta)",
         parse_mode="HTML",
     )
-REACTION_PRICE_NORMAL = 4
-REACTION_PRICE_VIP = 2
-@dp.message(F.text == "📖 Qoidalar")
-async def show_rules(message: types.Message):
-  rules_text = (
-      "<b>OBUNACHI BOT - Qoidalar va ishlash tartibi</b>\n\n"
-      f"🎁 <b>Kunlik bonus:</b> Oddiy - {DAILY_BONUS_NORMAL} ball, VIP -"
-      f" {DAILY_BONUS_VIP} ball\n"
-      f"📌 <b>Buyurtma narxi:</b> Oddiy - {ORDER_PRICE_NORMAL} ball, VIP -"
-      f" {ORDER_PRICE_VIP} ball\n"
-      f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy - -{PENALTY_NORMAL} ball,"
-      f" VIP - -{PENALTY_VIP} ball\n"
-      f"💎 <b>VIP qo'shilish bonusi:</b> {VIP_JOIN_BONUS} ball\n"
-      "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
-  )
-  await message.answer(rules_text, parse_mode="HTML")
-
-@dp.message(F.text == "👍 Reaksiya buyurtma")
+    @dp.message(F.text == "👍 Reaksiya buyurtma")
 async def reaction_order_start(message: types.Message, state: FSMContext):
     get_user(message.from_user.id, message.from_user.full_name)
     await state.set_state(OrderState.waiting_reaction_link)
@@ -419,6 +401,24 @@ async def earn_subs(message: types.Message):
         f"Bajarildi: <b>{done}/{needed}</b>",
         parse_mode="HTML",
     )
+
+REACTION_PRICE_NORMAL = 4
+REACTION_PRICE_VIP = 2
+@dp.message(F.text == "📖 Qoidalar")
+async def show_rules(message: types.Message):
+  rules_text = (
+      "<b>OBUNACHI BOT - Qoidalar va ishlash tartibi</b>\n\n"
+      f"🎁 <b>Kunlik bonus:</b> Oddiy - {DAILY_BONUS_NORMAL} ball, VIP -"
+      f" {DAILY_BONUS_VIP} ball\n"
+      f"📌 <b>Buyurtma narxi:</b> Oddiy - {ORDER_PRICE_NORMAL} ball, VIP -"
+      f" {ORDER_PRICE_VIP} ball\n"
+      f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy - -{PENALTY_NORMAL} ball,"
+      f" VIP - -{PENALTY_VIP} ball\n"
+      f"💎 <b>VIP qo'shilish bonusi:</b> {VIP_JOIN_BONUS} ball\n"
+      "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
+  )
+  await message.answer(rules_text, parse_mode="HTML")
+
 
 
 @dp.message(F.text == "👍 Reaksiya vazifalari")
