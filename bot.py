@@ -536,7 +536,7 @@ kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="⚡ VIP berish (30 kun)", callback_data="adm_vip_30")],
         [InlineKeyboardButton(text="⚡ VIP berish (90 kun)", callback_data="adm_vip_90")],
     ])
-    await message.answer(
+await message.answer(
         f"🛠 <b>Admin Panel</b>\n\n"
         f"👥 Jami foydalanuvchilar: <b>{u_count} ta</b>\n"
         f"📦 Faol buyurtmalar: <b>{o_count} ta</b>",
