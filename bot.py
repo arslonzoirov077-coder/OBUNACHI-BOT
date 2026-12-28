@@ -531,12 +531,11 @@ async def admin_panel(message: types.Message):
     cur.execute("SELECT COUNT(*) FROM orders WHERE status = 'active'")
     o_count = cur.fetchone()[0]
 
-    kb = InlineKeyboardMarkup(
-        inline_keyboard=[
-            [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
-            [InlineKeyboardButton(text="⚡ VIP berish (+120 ball)", callback_data="adm_give_vip")],
-        ]
-    )
+   kb = InlineKeyboardMarkup(inline_keyboard=[
+        [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
+        [InlineKeyboardButton(text="⚡ VIP berish (30 kun)", callback_data="adm_vip_30")],
+        [InlineKeyboardButton(text="⚡ VIP berish (90 kun)", callback_data="adm_vip_90")],
+    ])
     await message.answer(
         f"🛠 <b>Admin Panel</b>\n\n"
         f"👥 Jami foydalanuvchilar: <b>{u_count} ta</b>\n"
@@ -598,6 +597,33 @@ async def adm_get_amount(message: types.Message, state: FSMContext):
             f"🎉 Admin tomonidan hisobingizga <b>+{amount} ball</b> qo‘shildi!",
             parse_mode="HTML",
         )
+@dp.callback_query(F.data.in_({"adm_vip_30", "adm_vip_90"}))
+async def adm_vip_choose(callback: types.CallbackQuery, state: FSMContext):
+    if callback.from_user.id != ADMIN_ID:
+        return
+    days = 30 if callback.data == "adm_vip_30" else 90
+    await state.update_data(vip_days=days)
+    await state.set_state(AdminState.waiting_vip_user)
+    await callback.message.answer(f"Foydalanuvchi ID sini yuboring ({days} kunlik VIP):")
+    await callback.answer()
+
+@dp.message(AdminState.waiting_vip_user)
+async def adm_vip_set_user(message: types.Message, state: FSMContext):
+    if message.from_user.id != ADMIN_ID:
+        return
+    if not message.text or not message.text.isdigit():
+        await message.answer("❌ Raqam kiriting (foydalanuvchi ID).")
+        return
+    target_id = int(message.text.strip())
+    data = await state.get_data()
+    days = data.get("vip_days", 90)
+    until_ts = grant_vip(target_id, days=days)
+    until_str = time.strftime("%Y-%m-%d %H:%M", time.localtime(until_ts))
+    await state.clear()
+    await message.answer(
+        f"✅ <code>{target_id}</code> ga <b>{days} kunlik</b> VIP berildi.\nTugash vaqti: <b>{until_str}</b>",
+        parse_mode="HTML",
+    )
     except Exception:
         pass
 
