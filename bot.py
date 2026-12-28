@@ -312,14 +312,19 @@ async def order_get_count(message: types.Message, state: FSMContext):
 REACTION_PRICE_NORMAL = 4
 REACTION_PRICE_VIP = 2
 @dp.message(F.text == "📖 Qoidalar")
-RULES_TEXT = (
-    "📖 <b>OBUNACHI BOT — Qoidalar va ishlash tartibi</b>\n\n"
-    f"🎁 <b>Kunlik bonus:</b> Oddiy — {DAILY_BONUS_NORMAL} ball, VIP — {DAILY_BONUS_VIP} ball[span_2](start_span)[span_2](end_span).\n"
-    f"📌 <b>Buyurtma narxi:</b> Oddiy — {ORDER_PRICE_NORMAL} ball, VIP — {ORDER_PRICE_VIP} ball[span_3](start_span)[span_3](end_span).\n"
-    f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy — -{PENALTY_NORMAL} ball, VIP — -{PENALTY_VIP} ball[span_4](start_span)[span_4](end_span).\n"
-    f"💎 <b>VIP qo‘shilish bonusi:</b> {VIP_JOIN_BONUS} ball[span_5](start_span)[span_5](end_span).\n"
-    "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
-)
+async def show_rules(message: types.Message):
+  rules_text = (
+      "<b>OBUNACHI BOT - Qoidalar va ishlash tartibi</b>\n\n"
+      f"🎁 <b>Kunlik bonus:</b> Oddiy - {DAILY_BONUS_NORMAL} ball, VIP -"
+      f" {DAILY_BONUS_VIP} ball\n"
+      f"📌 <b>Buyurtma narxi:</b> Oddiy - {ORDER_PRICE_NORMAL} ball, VIP -"
+      f" {ORDER_PRICE_VIP} ball\n"
+      f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy - -{PENALTY_NORMAL} ball,"
+      f" VIP - -{PENALTY_VIP} ball\n"
+      f"💎 <b>VIP qo'shilish bonusi:</b> {VIP_JOIN_BONUS} ball\n"
+      "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
+  )
+  await message.answer(rules_text, parse_mode="HTML")
 
 @dp.message(F.text == "👍 Reaksiya buyurtma")
 async def reaction_order_start(message: types.Message, state: FSMContext):
