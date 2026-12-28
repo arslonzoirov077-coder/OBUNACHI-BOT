@@ -35,14 +35,7 @@ PENALTY_NORMAL = 7
 PENALTY_VIP = 5
 
 VIP_JOIN_BONUS = 120
-RULES_TEXT = (
-    "📖 <b>OBUNACHI BOT — Qoidalar va ishlash tartibi</b>\n\n"
-    f"🎁 <b>Kunlik bonus:</b> Oddiy — {DAILY_BONUS_NORMAL} ball, VIP — {DAILY_BONUS_VIP} ball[span_2](start_span)[span_2](end_span).\n"
-    f"📌 <b>Buyurtma narxi:</b> Oddiy — {ORDER_PRICE_NORMAL} ball, VIP — {ORDER_PRICE_VIP} ball[span_3](start_span)[span_3](end_span).\n"
-    f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy — -{PENALTY_NORMAL} ball, VIP — -{PENALTY_VIP} ball[span_4](start_span)[span_4](end_span).\n"
-    f"💎 <b>VIP qo‘shilish bonusi:</b> {VIP_JOIN_BONUS} ball[span_5](start_span)[span_5](end_span).\n"
-    "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
-)
+
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
 
@@ -146,7 +139,7 @@ def main_menu(user_id: int) -> ReplyKeyboardMarkup:
             KeyboardButton(text="⚡ VIP / Ball olish"),
         ],
         [
-            KeyboardButton(text="📊 Top foydalanuvchilar"),
+            KeyboardButton(text="📖 Qoidalar"),
             KeyboardButton(text="👤 Kabinet"),
         ],
         [
@@ -318,7 +311,15 @@ async def order_get_count(message: types.Message, state: FSMContext):
     )
 REACTION_PRICE_NORMAL = 4
 REACTION_PRICE_VIP = 2
-
+@dp.message(F.text == "📖 Qoidalar")
+RULES_TEXT = (
+    "📖 <b>OBUNACHI BOT — Qoidalar va ishlash tartibi</b>\n\n"
+    f"🎁 <b>Kunlik bonus:</b> Oddiy — {DAILY_BONUS_NORMAL} ball, VIP — {DAILY_BONUS_VIP} ball[span_2](start_span)[span_2](end_span).\n"
+    f"📌 <b>Buyurtma narxi:</b> Oddiy — {ORDER_PRICE_NORMAL} ball, VIP — {ORDER_PRICE_VIP} ball[span_3](start_span)[span_3](end_span).\n"
+    f"⚠️ <b>Kanaldan chiqish jarimasi:</b> Oddiy — -{PENALTY_NORMAL} ball, VIP — -{PENALTY_VIP} ball[span_4](start_span)[span_4](end_span).\n"
+    f"💎 <b>VIP qo‘shilish bonusi:</b> {VIP_JOIN_BONUS} ball[span_5](start_span)[span_5](end_span).\n"
+    "🚫 Soxta akkaunt va botni aldash taqiqlanadi."
+)
 
 @dp.message(F.text == "👍 Reaksiya buyurtma")
 async def reaction_order_start(message: types.Message, state: FSMContext):
@@ -431,18 +432,6 @@ async def invite_friends(message: types.Message):
     )
 
 
-@dp.message(F.text == "📊 Top foydalanuvchilar")
-async def top_users(message: types.Message):
-    cur.execute("SELECT full_name, balance FROM users ORDER BY balance DESC LIMIT 10")
-    rows = cur.fetchall()
-    if not rows:
-        await message.answer("📊 Hozircha foydalanuvchilar ro'yxati bo'sh.")
-        return
-    text = "📊 <b>Top 10 foydalanuvchilar:</b>\n\n"
-    for idx, (name, bal) in enumerate(rows, start=1):
-        safe_name = name or "Foydalanuvchi"
-        text += f"{idx}. <b>{safe_name}</b> — <b>{bal} ball</b>\n"
-    await message.answer(text, parse_mode="HTML")
 @dp.message(F.text == "🛡 Obunani tekshirish")
 async def check_sub(message: types.Message):
     await message.answer("🛡 Sizda tekshiriladigan faol obunalar yo'q — hammasi joyida!")
