@@ -308,7 +308,7 @@ async def order_get_count(message: types.Message, state: FSMContext):
         f"💰 Sarflangan ball: <b>{total_cost} ball</b> ({price} ball/ta)",
         parse_mode="HTML",
     )
-    @dp.message(F.text == "👍 Reaksiya buyurtma")
+@dp.message(F.text == "👍 Reaksiya buyurtma")
 async def reaction_order_start(message: types.Message, state: FSMContext):
     get_user(message.from_user.id, message.from_user.full_name)
     await state.set_state(OrderState.waiting_reaction_link)
