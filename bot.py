@@ -531,7 +531,7 @@ async def admin_panel(message: types.Message):
     cur.execute("SELECT COUNT(*) FROM orders WHERE status = 'active'")
     o_count = cur.fetchone()[0]
 
-   kb = InlineKeyboardMarkup(inline_keyboard=[
+kb = InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text="➕ Foydalanuvchiga ball berish", callback_data="adm_add_ball")],
         [InlineKeyboardButton(text="⚡ VIP berish (30 kun)", callback_data="adm_vip_30")],
         [InlineKeyboardButton(text="⚡ VIP berish (90 kun)", callback_data="adm_vip_90")],
