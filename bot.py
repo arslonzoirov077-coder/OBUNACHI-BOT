@@ -31,11 +31,21 @@ DAILY_BONUS_VIP = 25
 ORDER_PRICE_NORMAL = 7
 ORDER_PRICE_VIP = 5
 
-PENALTY_NORMAL = 7
-PENALTY_VIP = 5
+PENALTY_NORMAL = 10
+PENALTY_VIP = 7
 
 VIP_JOIN_BONUS = 120
-
+MENU_BUTTONS = [
+    "📢 Ball yig'ish (Obuna)",
+    "👍 Reaksiya vazifalari",
+    "➕ Buyurtma berish",
+    "🎁 Kunlik bonus",
+    "👥 Do'stlarni taklif qilish",
+    "⚡ VIP / Ball olish",
+    "📖 Qoidalar",
+    "👤 Kabinet",
+    "🛡 Obunani tekshirish",
+]
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher(storage=MemoryStorage())
 
@@ -246,7 +256,7 @@ async def order_start(message: types.Message, state: FSMContext):
         "⚠️ <b>Muhim:</b> Oldin botni o'sha kanalga Admin qilib qo'ying!",
         parse_mode="HTML",
     )
-@dp.message(OrderState.waiting_channel)
+@dp.message(OrderState.waiting_channel, ~F.text.in_(MENU_BUTTONS))
 async def order_get_channel(message: types.Message, state: FSMContext):
     channel = message.text.strip()
     if not channel.startswith("@"):
