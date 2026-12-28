@@ -249,7 +249,71 @@ async def vip_info(message: types.Message):
         f"📩 VIP yoki ball olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
         parse_mode="HTML",
     )
+import time
+def grant_vip(user_id: int, days: int = 90) -> int:
+  now = int(time.time())
+  row = cur.execute(
+      "SELECT vip_until FROM users WHERE user_id = ?", (user_id,)
+  ).fetchone()
+  current_until = row[0] if row and row[0] else 0
+  base = current_until if current_until > now else now
+  new_until = base + days * 86400
+  cur.execute(
+      "UPDATE users SET is_vip = 1, vip_until = ? WHERE user_id = ?",
+      (new_until, user_id),
+  )
+  conn.commit()
+  return new_until
 
+
+def is_user_vip(user_id: int) -> bool:
+  now = int(time.time())
+  row = cur.execute(
+      "SELECT is_vip, vip_until FROM users WHERE user_id = ?", (user_id,)
+  ).fetchone()
+  if not row:
+    return False
+  is_vip, vip_until = row[0], row[1] or 0
+  if is_vip and vip_until > 0 and vip_until <= now:
+    cur.execute(
+        "UPDATE users SET is_vip = 0, vip_until = 0 WHERE user_id = ?",
+        (user_id,),
+    )
+    conn.commit()
+    return False
+  return bool(is_vip)
+    @dp.message(F.text.startswith("/addvip"))
+async def cmd_add_vip(message: types.Message):
+  if message.from_user.id != ADMIN_ID:
+    return
+  parts = (message.text or "").split()
+  if len(parts) < 2 or not parts[1].isdigit():
+    await message.answer(
+        "Foydalanish: <code>/addvip USER_ID [kun]</code> (masalan:"
+        " <code>/addvip 8862362498 90</code>)",
+        parse_mode="HTML",
+    )
+    return
+  target_id = int(parts[1])
+  days = int(parts[2]) if len(parts) >= 3 and parts[2].isdigit() else 90
+  until_ts = grant_vip(target_id, days=days)
+  until_str = time.strftime("%Y-%m-%d %H:%M", time.localtime(until_ts))
+  await message.answer(
+      f"✅ <code>{target_id}</code> ga <b>{days} kunlik</b> VIP berildi.\nTugash"
+      f" vaqti: <b>{until_str}</b>",
+      parse_mode="HTML",
+  )
+async def vip_expiration_watcher():
+  while True:
+    now = int(time.time())
+    cur.execute(
+        "UPDATE users SET is_vip = 0, vip_until = 0 WHERE is_vip = 1 AND"
+        " vip_until > 0 AND vip_until <= ?",
+        (now,),
+    )
+    conn.commit()
+    await asyncio.sleep(3600)
+    asyncio.create_task(vip_expiration_watcher())
 
 # ================= BUYURTMA BERISH =================
 @dp.message(F.text == "➕ Buyurtma berish")
