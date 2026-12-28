@@ -68,6 +68,11 @@ def init_db():
         )
         """
     )
+    try:
+        cur.execute("ALTER TABLE users ADD COLUMN vip_until INTEGER DEFAULT 0")
+        conn.commit()
+    except sqlite3.OperationalError:
+        pass
     cur.execute(
         """
         CREATE TABLE IF NOT EXISTS orders (
@@ -240,7 +245,7 @@ async def vip_info(message: types.Message):
         "• 🚀 Buyurtmalaringiz ro'yxatda ustuvor bajariladi\n\n"
         "💰 <b>VIP tariflar:</b>\n"
         "• 1 oylik VIP — <b>15 000 so'm</b>\n"
-        "• 3 oylik VIP — <b>50 000 so'm</b>\n"
+        "• 3 oylik VIP — <b>40 000 so'm</b>\n"
         f"📩 VIP yoki ball olish uchun adminga murojaat qiling (ID raqamingiz: <code>{message.from_user.id}</code>).",
         parse_mode="HTML",
     )
