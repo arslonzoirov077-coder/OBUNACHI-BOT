@@ -282,7 +282,7 @@ def is_user_vip(user_id: int) -> bool:
     conn.commit()
     return False
   return bool(is_vip)
-    @dp.message(F.text.startswith("/addvip"))
+@dp.message(F.text.startswith("/addvip"))
 async def cmd_add_vip(message: types.Message):
   if message.from_user.id != ADMIN_ID:
     return
